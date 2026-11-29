@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TCC sobre direitos humanos de pessoas condenadas, limites do poder punitivo e direitos das vítimas.">
+  <title>Direitos Humanos de Pessoas Condenadas | TCC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #10263f;
+      --navy-2: #193650;
+      --wine: #8b3045;
+      --wine-dark: #652237;
+      --cream: #f7f4ef;
+      --paper: #fffdf9;
+      --ink: #23303b;
+      --muted: #687482;
+      --line: #dfe3e6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: "DM Sans", sans-serif; line-height: 1.65; }
+    h1, h2, h3, blockquote { font-family: "Libre Caslon Text", serif; }
+    a { color: inherit; }
+    .progress { position: fixed; z-index: 100; top: 0; left: 0; height: 3px; width: 0; background: #c46178; }
+    .nav { position: fixed; z-index: 90; top: 0; left: 0; right: 0; height: 76px; background: rgba(16,38,63,.96); border-bottom: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(12px); }
+    .nav-inner { max-width: 1180px; height: 100%; margin: auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 11px; color: white; text-decoration: none; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; font-family: "Libre Caslon Text", serif; }
+    .brand strong { display: block; font-size: 14px; }
+    .brand span { display: block; color: #bcc9d5; font-size: 11px; }
+    .menu { display: flex; align-items: center; gap: 4px; }
+    .menu a { color: #dbe4ec; text-decoration: none; font-size: 13px; font-weight: 600; padding: 9px 10px; border-radius: 7px; }
+    .menu a:hover { color: white; background: rgba(255,255,255,.08); }
+    .menu-toggle { display: none; border: 0; background: transparent; color: white; font-size: 27px; cursor: pointer; }
+    .hero { min-height: 720px; padding: 142px 24px 70px; color: white; background:
+      linear-gradient(135deg, rgba(16,38,63,.97), rgba(16,38,63,.82)),
+      radial-gradient(circle at 70% 30%, #9a4557 0, transparent 28%);
+      display: flex; align-items: center; position: relative; overflow: hidden;
+    }
+    .hero:after { content: ""; position: absolute; width: 440px; height: 440px; right: -210px; bottom: -290px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; box-shadow: 0 0 0 70px rgba(255,255,255,.025), 0 0 0 140px rgba(255,255,255,.018); }
+    .hero-inner { max-width: 1180px; width: 100%; margin: auto; position: relative; z-index: 2; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #f2cbd3; text-transform: uppercase; letter-spacing: .13em; font-size: 12px; font-weight: 700; }
+    .eyebrow:before { content: ""; width: 32px; height: 2px; background: #d991a1; }
+    h1 { max-width: 920px; margin: 20px 0 24px; font-size: clamp(42px, 6vw, 76px); line-height: 1.08; letter-spacing: -.035em; }
+    h1 em { color: #dc9baa; font-style: italic; }
+    .hero-lead { max-width: 760px; color: #d3dde6; font-size: clamp(17px, 2vw, 21px); }
+    .hero-actions { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; padding: 12px 20px; border: 1px solid transparent; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 700; transition: .2s ease; }
+    .button-primary { background: var(--wine); color: white; }
+    .button-primary:hover { background: #a33b52; transform: translateY(-2px); }
+    .button-ghost { color: white; border-color: rgba(255,255,255,.24); background: rgba(255,255,255,.05); }
+    .button-ghost:hover { background: rgba(255,255,255,.12); }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 980px; margin-top: 62px; border-top: 1px solid rgba(255,255,255,.14); }
+    .fact { padding: 22px 24px 0 0; }
+    .fact strong { display: block; color: white; font-size: 15px; }
+    .fact span { color: #aebcca; font-size: 13px; }
+    section { padding: 92px 24px; }
+    .container { max-width: 1080px; margin: auto; }
+    .section-head { max-width: 720px; margin-bottom: 44px; }
+    .section-kicker { color: var(--wine); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .section-head h2 { margin: 8px 0 14px; color: var(--navy); font-size: clamp(34px, 4vw, 48px); line-height: 1.15; letter-spacing: -.025em; }
+    .section-head p { color: var(--muted); font-size: 17px; }
+    .rule { width: 64px; height: 4px; background: var(--wine); }
+    .intro-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: start; }
+    .prose { color: #4a5662; font-size: 17px; }
+    .prose p:first-child { margin-top: 0; }
+    blockquote { margin: 28px 0; padding: 4px 0 4px 24px; border-left: 4px solid var(--wine); color: var(--navy); font-size: 21px; line-height: 1.5; }
+    .question-card, .objectives-card { padding: 28px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 16px 40px rgba(21,39,58,.07); }
+    .question-card { background: var(--cream); }
+    .question-card h3, .objectives-card h3 { margin: 0 0 14px; color: var(--navy); }
+    .question-card em { color: #4a5662; }
+    .objectives-card { margin-top: 18px; }
+    .objective { display: grid; grid-template-columns: 38px 1fr; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .objective:last-child { border-bottom: 0; }
+    .objective-num { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: white; background: var(--navy); font-size: 13px; }
+    .objective strong { display: block; color: var(--navy); }
+    .objective span { color: var(--muted); font-size: 14px; }
+    #condenadas { background: #edf1f3; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { padding: 28px; border: 1px solid #dde3e7; border-radius: 10px; background: white; }
+    .card-index { color: var(--wine); font-family: "Libre Caslon Text", serif; font-size: 31px; }
+    .card h3 { color: var(--navy); margin: 12px 0 8px; font-size: 21px; }
+    .card p { color: #626f7b; margin: 0; font-size: 15px; }
+    .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+    .comparison-item { padding: 24px 28px; border-radius: 10px; background: white; border-top: 4px solid var(--navy); }
+    .comparison-item.wine { border-top-color: var(--wine); }
+    .comparison-item h3 { margin: 0 0 8px; color: var(--navy); }
+    .comparison-item p { margin: 0; color: #626f7b; }
+    .victim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: start; }
+    .norm-list { display: grid; gap: 12px; }
+    .norm { display: grid; grid-template-columns: 52px 1fr; gap: 14px; padding: 17px; border: 1px solid var(--line); border-radius: 9px; background: white; }
+    .norm strong { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 8px; color: white; background: var(--navy); font-size: 12px; text-align: center; }
+    .norm div { color: #626f7b; font-size: 14px; }
+    .norm div b { display: block; color: var(--navy); font-size: 15px; }
+    #adpf347 { color: white; background: var(--navy); }
+    #adpf347 .section-kicker { color: #dba1af; }
+    #adpf347 .section-head h2 { color: white; }
+    #adpf347 .section-head p { color: #bac7d3; }
+    .adpf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .adpf-box { padding: 30px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; background: rgba(255,255,255,.055); }
+    .adpf-box h3 { margin: 0 0 12px; font-size: 21px; }
+    .adpf-box p { color: #cbd5de; margin: 0; }
+    .method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .method { padding: 24px; border-left: 3px solid var(--wine); background: var(--cream); }
+    .method strong { display: block; color: var(--navy); margin-bottom: 6px; }
+    .method span { color: var(--muted); font-size: 14px; }
+    #conclusao { background: var(--cream); }
+    .conclusion { max-width: 800px; }
+    .conclusion p { color: #4a5662; font-size: 17px; }
+    .conclusion-lead { padding: 30px; border-radius: 10px; color: white !important; background: var(--wine); font-family: "Libre Caslon Text", serif; font-size: 21px !important; line-height: 1.55; }
+    #referencias { padding-bottom: 70px; }
+    .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+    .ref { padding: 14px 0; border-bottom: 1px solid var(--line); color: #5d6974; font-size: 14px; }
+    footer { color: #bdc8d3; background: #0b1d31; padding: 38px 24px; }
+    .footer-inner { max-width: 1080px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .footer-inner strong { color: white; }
+    .back-top { color: white; text-decoration: none; border-bottom: 1px solid #7e8d9b; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 980px) {
+      .menu { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 12px 24px 22px; background: #10263f; border-bottom: 1px solid rgba(255,255,255,.12); }
+      .menu.open { display: grid; }
+      .menu a { padding: 11px 8px; }
+      .menu-toggle { display: block; }
+      .intro-grid, .victim-grid, .adpf-grid { grid-template-columns: 1fr; }
+      .cards, .method-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .nav { height: 68px; }
+      .menu { top: 68px; }
+      .brand span { display: none; }
+      .hero { min-height: 650px; padding-top: 120px; }
+      h1 { font-size: 39px; }
+      .facts { grid-template-columns: 1fr; }
+      .fact { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+      section { padding: 68px 20px; }
+      .cards, .comparison, .method-grid, .refs { grid-template-columns: 1fr; }
+      .footer-inner { align-items: flex-start; gap: 20px; flex-direction: column; }
+    }
+    @media print {
+      .nav, .progress, .hero-actions, footer { display: none; }
+      .hero { min-height: 0; padding: 50px 24px; background: var(--navy); }
+      section { padding: 35px 24px; break-inside: avoid; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="brand" href="#inicio" aria-label="Ir para o início">
+        <span class="brand-mark">IG</span>
+        <span><strong>Artigo Científico</strong><span>Pós-Graduação em Direitos Humanos</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="menu" id="menu" aria-label="Navegação principal">
+        <a href="#apresentacao">Apresentação</a>
+        <a href="#condenadas">Condenados</a>
+        <a href="#vitimas">Vítimas</a>
+        <a href="#adpf347">ADPF 347</a>
+        <a href="#metodologia">Método</a>
+        <a href="#conclusao">Conclusão</a>
+        <a href="#referencias">Referências</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <span class="eyebrow">Faculdade i9 Educação · 2026</span>
+        <h1>Direitos Humanos de Pessoas Condenadas: <em>proteção necessária ou benefício indevido?</em></h1>
+        <p class="hero-lead">Uma análise sobre os limites do poder punitivo, a dignidade da pessoa humana e a proteção simultânea das vítimas no sistema de justiça criminal brasileiro.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#apresentacao">Explorar o TCC <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="facts">
+          <div class="fact"><strong>Iris Gregorio</strong><span>Autora</span></div>
+          <div class="fact"><strong>Pós-Graduação lato sensu</strong><span>Turma III · Direitos Humanos</span></div>
+          <div class="fact"><strong>Artigo científico</strong><span>Pesquisa qualitativa e documental</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apresentacao">
+      <div class="container reveal">
+        <div class="section-head">
+          <span class="section-kicker">Visão geral</span>
+          <h2>Apresentação e contextualização</h2>
+          <div class="rule"></div>
+        </div>
+        <div class="intro-grid">
+          <div class="prose">
+            <blockquote>“A aplicação de uma pena criminal representa uma das formas mais intensas de intervenção do Estado na vida de uma pessoa.”</blockquote>
+            <p>Com a condenação, ocorrem restrições legítimas à liberdade nos limites definidos pela sentença e pela legislação. Isso não elimina a condição humana do condenado nem autoriza o poder público a desconsiderar as garantias fundamentais que permanecem em vigor.</p>
+            <p>O debate público frequentemente contrapõe direitos das pessoas privadas de liberdade e necessidades das vítimas. O presente estudo demonstra que essa oposição não corresponde à estrutura jurídica: proteção da dignidade e responsabilização pelo dano são deveres que podem — e devem — coexistir.</p>
+            <div class="question-card">
+              <h3>Problema de pesquisa</h3>
+              <em>A proteção dos direitos humanos das pessoas condenadas constitui benefício indevido ou obrigação jurídica do Estado, considerando os limites do poder punitivo e os direitos das vítimas?</em>
+            </div>
+          </div>
+          <aside class="objectives-card">
+            <h3>Objetivos do trabalho</h3>
+            <div class="objective"><span class="objective-num">01</span><div><strong>Objetivo geral</strong><span>Analisar os direitos fundamentais das pessoas condenadas, os limites do poder punitivo e a proteção das vítimas.</span></div></div>
+            <div class="objective"><span class="objective-num">02</span><div><strong>Garantias e dignidade</strong><span>Identificar as garantias jurídicas aplicáveis durante a execução penal e a relação entre pena e dignidade humana.</span></div></div>
+            <div class="objective"><span class="objective-num">03</span><div><strong>Proteção institucional</strong><span>Compreender os mecanismos de proteção às vítimas e os desafios para a efetivação equilibrada dos direitos.</span></div></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="condenadas">
+      <div class="container reveal">
+        <div class="section-head">
+          <span class="section-kicker">Eixo central I</span>
+          <h2>Direitos das pessoas condenadas</h2>
+          <p>Proteção necessária, não privilégio nem licença para a impunidade.</p>
+          <div class="rule"></div>
+        </div>
+        <div class="cards">
+          <article class="card"><span class="card-index">I</span><h3>Dignidade humana</h3><p>A Constituição de 1988 estabelece a dignidade como fundamento da República. A prática de um crime não autoriza tratamentos cruéis ou a supressão de direitos não atingidos pela sentença.</p></article>
+          <article class="card"><span class="card-index">II</span><h3>Lei de Execução Penal</h3><p>A Lei nº 7.210/1984 assegura direitos como saúde, alimentação, assistência jurídica, educação, trabalho, integração social e assistência religiosa.</p></article>
+          <article class="card"><span class="card-index">III</span><h3>Limites do poder punitivo</h3><p>O Estado deve respeitar a integridade física e moral das pessoas presas e executar a pena nos limites legais, sem punições informais ou excessos.</p></article>
+        </div>
+        <div class="comparison">
+          <article class="comparison-item"><h3>Obrigação jurídica</h3><p>Saúde, alimentação, integridade física e defesa jurídica são deveres estatais inafastáveis — não recompensas ou privilégios.</p></article>
+          <article class="comparison-item wine"><h3>Benefício legal</h3><p>Institutos como progressão de regime exigem requisitos legais rigorosos e decisão judicial fundamentada. Não se confundem com garantias mínimas de sobrevivência.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="vitimas">
+      <div class="container reveal">
+        <div class="section-head">
+          <span class="section-kicker">Eixo central II</span>
+          <h2>Direitos das vítimas e justiça</h2>
+          <p>A proteção integral de quem sofreu os efeitos do crime.</p>
+          <div class="rule"></div>
+        </div>
+        <div class="victim-grid">
+          <div class="prose">
+            <p>O reconhecimento dos direitos das pessoas condenadas não deve minimizar o sofrimento das vítimas. A prática criminosa produz danos físicos, psicológicos, morais e patrimoniais que podem ultrapassar o encerramento do processo.</p>
+            <blockquote>A proteção das pessoas condenadas e das vítimas não são objetivos incompatíveis: ambas decorrem de obrigações jurídicas e exigem atuação estatal responsável.</blockquote>
+            <p>A crítica à falta de acolhimento é legítima. A resposta adequada, porém, é ampliar a proteção estatal — não retirar garantias fundamentais de quem está sob custódia.</p>
+          </div>
+          <div class="norm-list">
+            <article class="norm"><strong>CPP</strong><div><b>Código de Processo Penal</b>O art. 387, IV, permite a fixação de valor mínimo para reparação dos danos causados pela infração.</div></article>
+            <article class="norm"><strong>CNJ</strong><div><b>Resoluções nº 253/2018 e nº 386/2021</b>Estruturam políticas de atenção às vítimas e serviços especializados de acolhimento.</div></article>
+            <article class="norm"><strong>ONU</strong><div><b>Declaração de 1985</b>Reconhece acesso à justiça, tratamento digno, assistência e reparação como direitos das vítimas.</div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="adpf347">
+      <div class="container reveal">
+        <div class="section-head">
+          <span class="section-kicker">Marco jurisprudencial</span>
+          <h2>ADPF nº 347</h2>
+          <p>O Supremo Tribunal Federal reconheceu a dimensão estrutural da crise do sistema prisional brasileiro.</p>
+          <div class="rule"></div>
+        </div>
+        <div class="adpf-grid">
+          <article class="adpf-box"><h3>Estado de coisas inconstitucional</h3><p>A decisão identifica violações graves e generalizadas de direitos fundamentais no sistema penitenciário, exigindo medidas coordenadas dos poderes públicos para superar o quadro.</p></article>
+          <article class="adpf-box"><h3>Efetividade das garantias</h3><p>O reconhecimento judicial reforça que normas constitucionais e legais devem ser acompanhadas de políticas concretas, fiscalização e responsabilização das instituições competentes.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="metodologia">
+      <div class="container reveal">
+        <div class="section-head">
+          <span class="section-kicker">Percurso da pesquisa</span>
+          <h2>Metodologia</h2>
+          <div class="rule"></div>
+        </div>
+        <div class="method-grid">
+          <article class="method"><strong>Abordagem qualitativa</strong><span>Natureza descritiva e analítica, voltada à interpretação das normas e dos argumentos jurídicos.</span></article>
+          <article class="method"><strong>Pesquisa bibliográfica</strong><span>Análise de autores e estudos sobre direitos humanos, execução penal e posição da vítima.</span></article>
+          <article class="method"><strong>Pesquisa documental</strong><span>Exame da Constituição, LEP, CPP, resoluções do CNJ e decisões do STF.</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="conclusao">
+      <div class="container reveal conclusion">
+        <div class="section-head">
+          <span class="section-kicker">Síntese analítica</span>
+          <h2>Considerações finais</h2>
+          <div class="rule"></div>
+        </div>
+        <p class="conclusion-lead">A proteção dos direitos humanos das pessoas condenadas não constitui benefício indevido: decorre dos limites jurídicos impostos ao poder punitivo estatal.</p>
+        <p>A condenação não elimina a dignidade humana nem retira todas as garantias fundamentais. A restrição da liberdade deve observar a sentença e a legislação, sem abrir espaço para tratamentos cruéis, degradantes ou violações excedentes.</p>
+        <p>Ao mesmo tempo, a preservação da dignidade não afasta a responsabilidade pelo crime. A sanção continua obrigatória e os danos causados à vítima devem ser considerados, inclusive por meio da reparação.</p>
+        <p>Os problemas são interligados, mas não idênticos: é preciso efetivar direitos no sistema prisional e ampliar a atenção oferecida às vítimas. A legitimidade da justiça depende do cumprimento simultâneo desses deveres, com responsabilização, fiscalização e coerência institucional.</p>
+      </div>
+    </section>
+
+    <section id="referencias">
+      <div class="container reveal">
+        <div class="section-head">
+          <span class="section-kicker">Fontes consultadas</span>
+          <h2>Referências principais</h2>
+          <div class="rule"></div>
+        </div>
+        <div class="refs">
+          <div class="ref"><b>BRASIL.</b> Constituição da República Federativa do Brasil de 1988.</div>
+          <div class="ref"><b>BRASIL.</b> Lei nº 7.210, de 11 de julho de 1984 — Lei de Execução Penal.</div>
+          <div class="ref"><b>BRASIL.</b> Decreto-Lei nº 3.689/1941 — Código de Processo Penal.</div>
+          <div class="ref"><b>CONSELHO NACIONAL DE JUSTIÇA.</b> Resoluções nº 253/2018 e nº 386/2021.</div>
+          <div class="ref"><b>SUPREMO TRIBUNAL FEDERAL.</b> ADPF nº 347. Relator: Ministro Marco Aurélio.</div>
+          <div class="ref"><b>NAÇÕES UNIDAS.</b> Declaração dos Princípios Básicos de Justiça para Vítimas da Criminalidade, 1985.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>Iris Gregorio</strong><br>Direitos Humanos de Pessoas Condenadas · 2026</div>
+      <a class="back-top" href="#inicio">Voltar ao início ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const menu = document.getElementById("menu");
+    menuToggle.addEventListener("click", () => {
+      const open = menu.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", open);
+      menuToggle.textContent = open ? "×" : "☰";
+    });
+    menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      menu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    }));
+
+    const progress = document.getElementById("progress");
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+    };
+    addEventListener("scroll", updateProgress, { passive: true });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.isIntersecting && entry.target.classList.add("visible"));
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
